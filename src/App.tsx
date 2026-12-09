@@ -21,8 +21,8 @@ const ty = (n: string) => n.split(".").pop()!.toLowerCase() as Ty;
 const LANG: Record<Ty, () => Extension> = { html: () => langHtml({ autoCloseTags: false }), css: langCss, js: langJs };
 
 const S = {
-  fa: { title: "ویرایشگر کد", sub: "HTML و CSS و JS را بنویسید و نتیجه را همان لحظه ببینید", reset: "تنظیم مجدد", dl: "دانلود", live: "زنده", prev: "پیش‌نمایش زنده", issues: "مشکل", fix: "اصلاح", line: "خط", set: "تنظیمات", lang: "زبان", theme: "حالت", light: "روشن", dark: "تاریک", font: "اندازه فونت", close: "بستن", ph: "نام فایل، مثلاً page.html", add: "افزودن", del: "این فایل حذف شود؟", rst: "همه‌ی فایل‌ها به نمونه‌ی اولیه برگردد؟", bad: "نام باید با .html یا .css یا .js تمام شود و تکراری نباشد" },
-  en: { title: "Code Editor", sub: "Write HTML, CSS and JS and see the result instantly", reset: "Reset", dl: "Download", live: "Live", prev: "Live preview", issues: "issues", fix: "Fix", line: "Line", set: "Settings", lang: "Language", theme: "Theme", light: "Light", dark: "Dark", font: "Font size", close: "Close", ph: "File name, e.g. page.html", add: "Add", del: "Delete this file?", rst: "Restore all files to the starting example?", bad: "Name must end with .html, .css or .js and be unique" },
+  fa: { save: "ذخیره", saved: "ذخیره شد ✓", full: "تمام صفحه", exitFull: "خروج از تمام‌صفحه", title: "ویرایشگر کد", sub: "HTML و CSS و JS را بنویسید و نتیجه را همان لحظه ببینید", reset: "تنظیم مجدد", dl: "دانلود", live: "زنده", prev: "پیش‌نمایش زنده", issues: "مشکل", fix: "اصلاح", line: "خط", set: "تنظیمات", lang: "زبان", theme: "حالت", light: "روشن", dark: "تاریک", font: "اندازه فونت", close: "بستن", ph: "نام فایل، مثلاً page.html", add: "افزودن", del: "این فایل حذف شود؟", rst: "همه‌ی فایل‌ها به نمونه‌ی اولیه برگردد؟", bad: "نام باید با .html یا .css یا .js تمام شود و تکراری نباشد" },
+  en: { save: "Save", saved: "Saved ✓", full: "Full screen", exitFull: "Exit full screen", title: "Code Editor", sub: "Write HTML, CSS and JS and see the result instantly", reset: "Reset", dl: "Download", live: "Live", prev: "Live preview", issues: "issues", fix: "Fix", line: "Line", set: "Settings", lang: "Language", theme: "Theme", light: "Light", dark: "Dark", font: "Font size", close: "Close", ph: "File name, e.g. page.html", add: "Add", del: "Delete this file?", rst: "Restore all files to the starting example?", bad: "Name must end with .html, .css or .js and be unique" },
 };
 
 const highlight = HighlightStyle.define([
@@ -90,8 +90,32 @@ const skeleton = (n: string) => (ty(n) === "html" ? `<!DOCTYPE html>\n<html lang
 type Saved = { files: F[]; lang: "fa" | "en"; dark: boolean; fs: number };
 const load = (): Saved => {
   try { const s = JSON.parse(localStorage.getItem("lce.v1") || ""); if (Array.isArray(s.files) && s.files.length) return s; } catch { /* first run */ }
-  return { files: INITIAL_FILES, lang: "fa", dark: false, fs: 15 };
+  return { files: INITIAL_FILES, lang: "fa", dark: true, fs: 16 };
 };
+
+const P = {
+  reset: "M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5",
+  dl: "M12 4v11m0 0-4-4m4 4 4-4M5 20h14",
+  save: "M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7",
+  exp: "M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7",
+  col: "M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7",
+  mon: "M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 20h8M12 16v4",
+  gear: "M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z",
+};
+const Ic = ({ d, size = 18 }: { d: string; size?: number }) => (
+  <svg className="ic" viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
+);
+const Logo = () => (
+  <svg className="logo" viewBox="0 0 48 32" width="48" height="34" fill="none" stroke="#2f7bff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d="M13 6L3 16l10 10M35 6l10 10-10 10M28 3L20 29" /></svg>
+);
+const FileIcon = ({ k }: { k: Ty }) =>
+  k === "html" ? (
+    <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 2l1.6 18L12 22l7.4-2L21 2z" fill="#e44d26" /><path d="M12 4v16.7l6-1.7L19.3 4z" fill="#f16529" /><text x="12" y="16" textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff" fontFamily="Arial">5</text></svg>
+  ) : k === "css" ? (
+    <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 2l1.6 18L12 22l7.4-2L21 2z" fill="#264de4" /><path d="M12 4v16.7l6-1.7L19.3 4z" fill="#2965f1" /><text x="12" y="16" textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff" fontFamily="Arial">3</text></svg>
+  ) : (
+    <svg viewBox="0 0 24 24" width="24" height="24"><rect x="2" y="2" width="20" height="20" rx="3" fill="#f7df1e" /><text x="12.5" y="17" textAnchor="middle" fontSize="10" fontWeight="800" fill="#111" fontFamily="Arial">JS</text></svg>
+  );
 
 export default function App() {
   const init = useRef(load()).current;
@@ -112,9 +136,22 @@ export default function App() {
   const [open, setOpen] = useState(false);
   const [adding, setAdding] = useState(false);
   const [newName, setNewName] = useState("");
+  const [full, setFull] = useState(false);
+  const [toast, setToast] = useState("");
+  const snap = useRef<Saved>(init);
+  snap.current = { files, lang, dark, fs };
   const filesRef = useRef(files); filesRef.current = files;
   const act = useRef(active); act.current = active;
   const s = S[lang];
+  const save = () => {
+    try { localStorage.setItem("lce.v1", JSON.stringify(snap.current)); setToast(S[snap.current.lang].saved); } catch { setToast("!"); }
+    setTimeout(() => setToast(""), 1600);
+  };
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); save(); } };
+    addEventListener("keydown", h);
+    return () => removeEventListener("keydown", h);
+  }, []); // eslint-disable-line
 
   const onChange = useCallback((n: string, v: string) => setFiles((fl) => fl.map((f) => (f.name === n ? { ...f, content: v } : f))), []);
   const getState = (f: F) =>
@@ -270,16 +307,15 @@ export default function App() {
   return (
     <div className="app">
       <header className="top">
-        <button className="gear" onClick={() => setOpen(true)} aria-label={s.set}>⚙</button>
-        <h1>{s.title}</h1>
-        <p>{s.sub}</p>
+        <div className="brand"><Logo /><h1>{s.title}</h1></div>
+        <button className="gear" onClick={() => setOpen(true)} aria-label={s.set}><Ic d={P.gear} size={22} /></button>
       </header>
       <main className="main">
-        <section className="card editor-pane">
+        <section className="editor-pane">
           <div className="tabs" role="tablist" dir="ltr">
             {files.map((f) => (
               <button key={f.name} role="tab" data-k={ty(f.name)} aria-selected={active === f.name} className={active === f.name ? "tab on" : "tab"} onClick={() => show(f.name)}>
-                <b />{f.name}
+                <FileIcon k={ty(f.name)} /><span>{f.name}</span>
                 {active === f.name && files.length > 1 && <span className="x" onClick={(e) => { e.stopPropagation(); del(f.name); }}>×</span>}
               </button>
             ))}
@@ -291,36 +327,45 @@ export default function App() {
               <button className="btn" onClick={addFile}>{s.add}</button>
             </div>
           )}
-          <div className="editor" ref={host} dir="ltr" />
-          {issues.length > 0 && (
-            <div className="issues">
-              {issues.map((i, k) => (
-                <div className="issue" key={k}>
-                  <button className="ln" onClick={() => jump(i)}>{s.line} {lineOf(i.from)}</button>
-                  <span className="msg">{i.msg}</span>
-                  {i.fix && <button className="fixbtn" onClick={() => applyFix(i.fix!)}>{s.fix}</button>}
-                </div>
+          <div className="edcard">
+            <div className="editor" ref={host} dir="ltr" />
+            {issues.length > 0 && (
+              <div className="issues">
+                {issues.map((i, k) => (
+                  <div className="issue" key={k}>
+                    <button className="ln" onClick={() => jump(i)}>{s.line} {lineOf(i.from)}</button>
+                    <span className="msg">{i.msg}</span>
+                    {i.fix && <button className="fixbtn" onClick={() => applyFix(i.fix!)}>{s.fix}</button>}
+                  </div>
+                ))}
+              </div>
+            )}
+            <div className="keys" dir="ltr">
+              {keys.map(([k, f]) => (
+                <button key={k} onMouseDown={(e) => e.preventDefault()} onClick={f}>{k}</button>
               ))}
             </div>
-          )}
-          <div className="keys" dir="ltr">
-            {keys.map(([k, f]) => (
-              <button key={k} onMouseDown={(e) => e.preventDefault()} onClick={f}>{k}</button>
-            ))}
           </div>
           <div className="toolbar">
-            <button className="btn" onClick={reset}>↻ {s.reset}</button>
-            <button className="btn" onClick={download}>↓ {s.dl}</button>
+            <button className="btn" onClick={reset}><Ic d={P.reset} size={16} />{s.reset}</button>
+            <button className="btn" onClick={download}><Ic d={P.dl} size={16} />{s.dl}</button>
+            <button className="btn pri" onClick={save}><Ic d={P.save} size={16} />{s.save}</button>
             <span className="spacer" />
             {issues.length > 0 && <span className="bad">{issues.length} {s.issues}</span>}
-            <span className="live">{s.live} <i /></span>
+            <span className="live"><i />{s.live}</span>
           </div>
         </section>
-        <section className="card preview-pane">
-          <div className="preview-title">{s.prev}{page && <span dir="ltr" className="pg"> · {page}</span>}</div>
-          <iframe ref={frame} title="preview" sandbox="allow-scripts allow-modals allow-forms" srcDoc={doc} />
+        <section className={full ? "preview-pane full" : "preview-pane"}>
+          <div className="preview-title" dir="ltr">
+            <span className="pt"><Ic d={P.mon} size={22} />{s.prev}{page && <span className="pg"> · {page}</span>}</span>
+            <button className="expand" onClick={() => setFull(!full)} aria-label={full ? s.exitFull : s.full}><Ic d={full ? P.col : P.exp} size={22} /></button>
+          </div>
+          <div className="pframe">
+            <iframe ref={frame} title="preview" sandbox="allow-scripts allow-modals allow-forms" srcDoc={doc} />
+          </div>
         </section>
       </main>
+      {toast && <div className="toast">{toast}</div>}
       {open && (
         <div className="sheet" onClick={() => setOpen(false)}>
           <div className="panel" onClick={(e) => e.stopPropagation()}>
