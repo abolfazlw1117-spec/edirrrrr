@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { font-family: Tahoma, "Segoe UI", system-ui, sans-serif; color: #222; background: #fff; }
+button { font: inherit; cursor: pointer; }
+
+.app { display: flex; flex-direction: column; min-height: 100%; }
+.editor-pane, .preview-pane { display: flex; flex-direction: column; min-width: 0; }
+
+.tabs { display: flex; background: #f3f5f9; border-bottom: 1px solid #dcdce0; }
+.tab { --c: #c8643c; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 1; padding: 10px 0; border: 0; border-left: 1px solid #dcdce0; background: transparent; color: #666; font-weight: 600; font-size: 13px; }
+.tab:last-child { border-left: 0; }
+.tab.on { background: #fff; color: #111; box-shadow: inset 0 -3px 0 var(--c); }
+.tab[data-k="css"] { --c: #2f6fd0; }
+.tab[data-k="js"] { --c: #b5702a; }
+.tab b { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+.tab:focus-visible, .btn:focus-visible { outline: 2px solid #2563eb; outline-offset: -2px; }
+
+.editor { height: 340px; background: #fff; direction: ltr; text-align: left; }
+
+.toolbar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #f3f5f9; border-top: 1px solid #dcdce0; border-bottom: 1px solid #dcdce0; }
+.spacer { flex: 1; }
+.live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #1a8f3c; }
+.live { color: #5b6270; font-weight: 500; }
+.live i { width: 8px; height: 8px; border-radius: 50%; background: #6fb583; }
+.btn { padding: 5px 14px; border: 1px solid #d0d0d6; border-radius: 6px; background: #fff; color: #333; font-size: 13px; }
+.btn:hover { background: #f7f7f9; }
+
+.preview-title { padding: 8px 12px; font-size: 12px; font-weight: 700; color: #555; background: #fafafa; border-bottom: 1px solid #e6e6e9; }
+.preview-pane { flex: 1; }
+iframe { flex: 1; width: 100%; min-height: 320px; border: 0; background: #fff; }
+
+@media (min-width: 900px) {
+  .app { flex-direction: row; height: 100%; }
+  .editor-pane { width: 50%; border-left: 1px solid #dcdce0; }
+  .editor { flex: 1; height: auto; min-height: 0; }
+  .preview-pane { width: 50%; }
+}
+
+.keys { display: none; gap: 4px; padding: 6px; overflow-x: auto; background: #f3f5f9; border-top: 1px solid #dcdce0; }
+.keys button { flex: none; min-width: 38px; padding: 7px 8px; border: 1px solid #d0d0d6; border-radius: 6px; background: #fff; font: 15px ui-monospace, Menlo, monospace; color: #333; }
+@media (pointer: coarse) { .keys { display: flex; } }
