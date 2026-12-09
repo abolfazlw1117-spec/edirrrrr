@@ -1,13 +1,48 @@
-export type Tab = "html" | "css" | "js";
-export type Code = Record<Tab, string>;
+export type F = { name: string; content: string };
 
-export const INITIAL: Code = {
-  html: `<div class="card">
-  <h1>سلام دنیا 👋</h1>
-  <p>این یک مثال ساده است.</p>
-  <button id="btn">کلیک: 0</button>
-</div>`,
-  css: `body {
+export const INITIAL_FILES: F[] = [
+  {
+    name: "index.html",
+    content: `<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>صفحه من</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <h1>سلام دنیا 👋</h1>
+    <p>این یک مثال ساده است.</p>
+    <button id="btn">کلیک: 0</button>
+    <p><a href="about.html">درباره من</a></p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>`,
+  },
+  {
+    name: "about.html",
+    content: `<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>درباره من</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <h1>درباره من</h1>
+    <p>این صفحه‌ی دوم است.</p>
+    <p><a href="index.html">بازگشت</a></p>
+  </div>
+</body>
+</html>`,
+  },
+  {
+    name: "style.css",
+    content: `body {
   font-family: Tahoma, sans-serif;
   display: grid;
   place-items: center;
@@ -30,11 +65,15 @@ button {
   color: #fff;
   cursor: pointer;
 }`,
-  js: `let count = 0;
+  },
+  {
+    name: "script.js",
+    content: `let count = 0;
 const btn = document.getElementById("btn");
 
 btn.addEventListener("click", () => {
   count++;
   btn.textContent = "کلیک: " + count;
 });`,
-};
+  },
+];

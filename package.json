@@ -24,7 +24,8 @@
     "@capacitor/core": "^6.1.2",
     "@capacitor/android": "^6.1.2",
     "@capacitor/filesystem": "^6.0.1",
-    "@capacitor/share": "^6.0.2"
+    "@capacitor/share": "^6.0.2",
+    "@codemirror/lint": "^6.8.1"
   },
   "devDependencies": {
     "@types/react": "^18.3.5",
