@@ -138,6 +138,7 @@ export default function App() {
   const [adding, setAdding] = useState(false);
   const [newName, setNewName] = useState("");
   const [full, setFull] = useState(false);
+  const [codeMode, setCodeMode] = useState(false);
   const [toast, setToast] = useState("");
   const [auto, setAuto] = useState(!!(init as { auto?: boolean }).auto);
   const [folder, setFolder] = useState("");
@@ -368,7 +369,7 @@ export default function App() {
 
 
   return (
-    <div className="app">
+    <div className={codeMode ? "app code-mode" : "app"}>
       <header className="top">
         <div className="brand"><Logo /><h1>{s.title}</h1></div>
         <div className="acts">
@@ -397,7 +398,7 @@ export default function App() {
             </div>
           )}
           <div className="edcard">
-            <div className="editor" ref={host} dir="ltr" />
+            <div className="editor" ref={host} dir="ltr" onFocusCapture={() => setCodeMode(true)} />
           </div>
           <div className="toolbar">
             <button className="btn" onClick={reset}><Ic d={P.reset} size={16} />{s.reset}</button>
@@ -417,6 +418,7 @@ export default function App() {
           </div>
         </section>
       </main>
+      {codeMode && <button className="code-exit" onClick={() => { view.current?.contentDOM.blur(); setCodeMode(false); }}><Ic d={P.col} size={17} />{lang === "fa" ? "بازگشت به پیش‌نمایش" : "Back to preview"}</button>}
       {toast && <div className="toast">{toast}</div>}
       {ask && (
         <div className="sheet">
