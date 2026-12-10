@@ -123,5 +123,20 @@ label.gear { cursor: pointer; }
 @media (max-width: 899px) {
   .editor { position: relative; }
   .editor > .cm-editor { position: absolute; inset: 0; height: auto; }
-  .editor .cm-scroller { overflow: auto; }
+  .editor .cm-scroller {
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+    min-height: 0;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y pan-x;
+    overscroll-behavior: contain;
+  }
+  .editor .cm-content,
+  .editor .cm-gutters {
+    touch-action: pan-y pan-x;
+  }
+  .editor .cm-editor {
+    min-height: 0;
+    overscroll-behavior: contain;
+  }
 }
