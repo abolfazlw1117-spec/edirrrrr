@@ -164,6 +164,15 @@ export default function App() {
       flash(t.saved);
     } catch { flash(t.fail); }
   };
+  // keep the typing line visible when the keyboard opens or the editor resizes
+  useEffect(() => {
+    const follow = () => requestAnimationFrame(() => {
+      const v = view.current;
+      if (v && v.hasFocus) v.dispatch({ effects: EditorView.scrollIntoView(v.state.selection.main.head, { y: "nearest", yMargin: 32 }) });
+    });
+    window.addEventListener("resize", follow);
+    return () => window.removeEventListener("resize", follow);
+  }, []);
   useEffect(() => {
     if (native) Folder.get().then((r) => (r.name ? setFolder(r.name) : setAsk(true))).catch(() => setAsk(true));
   }, []);
@@ -317,7 +326,7 @@ export default function App() {
         openFiles([...filesRef.current.filter((f) => !names.includes(f.name)), ...r.files], names);
       }
       await writeFolder();
-    } catch (e) { if (!String(e).includes("cancelled")) flash(s.fail); }
+    } catch (e) { if (!String(e).includes("cancelled")) alert(s.fail + "\n" + String(e)); }
   };
 
   const del = (n: string) => {

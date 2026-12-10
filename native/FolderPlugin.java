@@ -61,6 +61,10 @@ public class FolderPlugin extends Plugin {
   public void pick(PluginCall call) {
     Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
     i.addFlags(RW | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+    // open inside Documents: Android does not allow picking the storage root or Download
+    if (android.os.Build.VERSION.SDK_INT >= 26)
+      i.putExtra(DocumentsContract.EXTRA_INITIAL_URI,
+          DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Documents"));
     startActivityForResult(call, i, "picked");
   }
 

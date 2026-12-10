@@ -65,7 +65,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #2f7bff; outline-
 iframe { flex: 1; width: 100%; border: 0; background: #fff; }
 .preview-pane.full { position: fixed; inset: 0; z-index: 60; padding: 12px; padding-top: max(12px, env(safe-area-inset-top)); background: var(--bgimg), var(--bg); }
 
-.toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 70; padding: 10px 20px; border-radius: 999px; background: #1f8a4c; color: #fff; font-size: 14px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3); }
+.toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 90; padding: 10px 20px; border-radius: 999px; background: #1f8a4c; color: #fff; font-size: 14px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3); }
 
 .sheet { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgba(5, 8, 16, 0.6); }
 .panel { width: min(92vw, 360px); padding: 18px; border-radius: 18px; background: var(--card); color: var(--fg); border: 1px solid var(--bd2); }
@@ -118,3 +118,10 @@ iframe { flex: 1; width: 100%; border: 0; background: #fff; }
 
 .acts { display: flex; gap: 8px; }
 label.gear { cursor: pointer; }
+
+/* the code box scrolls inside itself and follows the cursor */
+@media (max-width: 899px) {
+  .editor { position: relative; }
+  .editor > .cm-editor { position: absolute; inset: 0; height: auto; }
+  .editor .cm-scroller { overflow: auto; }
+}
