@@ -1,3 +1,3 @@
 import type { CapacitorConfig } from "@capacitor/cli";
-const config: CapacitorConfig = { appId: "com.example.codeeditor", appName: "ویرایشگر کد", webDir: "dist" };
+const config: CapacitorConfig = { appId: "com.livecodeeditor.app", appName: "Live Code", webDir: "dist" };
 export default config;
