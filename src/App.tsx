@@ -79,7 +79,7 @@ function compose(files: F[], page: string) {
     const c = get(src);
     return c === undefined ? m : `<script>/*@@${src}@@*/${esc(c)}\n<\/script>`;
   });
-  const inj = `<meta charset="utf-8">${GUARD}`;
+  const inj = `<meta charset="utf-8"><style>html{overflow-y:auto}</style>${GUARD}`;
   h = /<head[^>]*>/i.test(h) ? h.replace(/<head[^>]*>/i, (m) => m + inj) : inj + h;
   const spans: { f: string; a: number; b: number }[] = [];
   for (const m of h.matchAll(/\/\*@@([^@]+)@@\*\//g)) spans.push({ f: m[1], a: lineAt(h, m.index!), b: lineAt(h, h.indexOf("</script>", m.index!)) });
@@ -173,6 +173,16 @@ export default function App() {
     });
     window.addEventListener("resize", follow);
     return () => window.removeEventListener("resize", follow);
+  }, []);
+  // the browser may nudge the fixed layout when the keyboard opens; put it back so only the code box and preview scroll
+  useEffect(() => {
+    const fix = (e: Event) => {
+      const el = e.target as HTMLElement | Document;
+      const t = el === document ? document.documentElement : (el as HTMLElement);
+      if (t.matches?.("html, body, #root, .app, .main, .editor-pane, .edcard, .preview-pane") && (t.scrollTop || t.scrollLeft)) { t.scrollTop = 0; t.scrollLeft = 0; }
+    };
+    document.addEventListener("scroll", fix, true);
+    return () => document.removeEventListener("scroll", fix, true);
   }, []);
   useEffect(() => {
     if (native) Folder.get().then((r) => (r.name ? setFolder(r.name) : setAsk(true))).catch(() => setAsk(true));

@@ -97,7 +97,7 @@ iframe { flex: 1; width: 100%; border: 0; background: #fff; }
   .tabs, .addrow, .toolbar, .preview-title { flex: none; }
   .tab { height: 44px; }
   .edcard { flex: 1; min-height: 0; }
-  .editor { flex: 1; height: auto; min-height: 0; overflow: hidden; }
+  .editor { flex: 1; height: auto; min-height: 0; }
   .issues { flex: 0 1 auto; max-height: 40%; }
   .toolbar { padding: 6px 8px; }
   .preview-title { padding-top: 3px; padding-bottom: 3px; }
@@ -119,28 +119,11 @@ iframe { flex: 1; width: 100%; border: 0; background: #fff; }
 .acts { display: flex; gap: 8px; }
 label.gear { cursor: pointer; }
 
-/* the code box scrolls inside itself and follows the cursor */
-@media (max-width: 899px) {
-  .editor { position: relative; }
-  .editor > .cm-editor { position: absolute; inset: 0; height: auto; }
-  .editor .cm-scroller {
-    overflow-x: auto !important;
-    overflow-y: auto !important;
-    min-height: 0;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y pan-x;
-    overscroll-behavior: contain;
-  }
-  .editor .cm-content,
-  .editor .cm-gutters {
-    touch-action: pan-y pan-x;
-  }
-  .editor .cm-editor {
-    min-height: 0;
-    overscroll-behavior: contain;
-  }
-}
-
+/* The code box is a plain scrolling div; CodeMirror just grows inside it.
+   (A plain div scrolls reliably by touch in every Android WebView.) */
+.editor { overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.editor > .cm-editor { height: auto !important; min-height: 100%; }
+.editor .cm-scroller { overflow-x: auto; overflow-y: visible; min-height: 0; }
 
 /* Focus mode: give the code editor the whole phone screen while typing. */
 .code-exit { display: none; }
